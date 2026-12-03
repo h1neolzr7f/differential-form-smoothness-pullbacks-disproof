@@ -1,15 +1,33 @@
 # Formally Verified Counterexample to Detecting Real-Analyticity of Differential Forms by Low-Dimensional Pullbacks
 
+[![Lean 4 Kernel CI](https://github.com/h1neolzr7f/differential-form-smoothness-pullbacks-disproof/actions/workflows/lean-verify.yml/badge.svg)](https://github.com/h1neolzr7f/differential-form-smoothness-pullbacks-disproof/actions/workflows/lean-verify.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24773567.svg)](https://doi.org/10.5281/zenodo.24773567)
 [![License: CC BY 4.0 / MIT](https://img.shields.io/badge/License-CC%20BY%204.0%20%2F%20MIT-blue.svg)](LICENSE)
 [![Lean 4](https://img.shields.io/badge/Lean-v4.33.1-blueviolet.svg)](lean/lean-toolchain)
-[![Kernel Axioms](https://img.shields.io/badge/Axioms-Standard%20Only-brightgreen.svg)](reports/verification_report.json)
 [![Verdict](https://img.shields.io/badge/OMA-Disproof-crimson.svg)](lean/mo-182129.lean)
 
 **Authors:** `litangking` ([ORCID 0009-0004-8721-354X](https://orcid.org/0009-0004-8721-354X), corresponding: `dinglitangking@gmail.com`), `yv bian` ([ORCID 0009-0002-6149-1264](https://orcid.org/0009-0002-6149-1264)), `hanhai bei` ([ORCID 0009-0002-3372-995X](https://orcid.org/0009-0002-3372-995X)), `freeman` ([ORCID 0009-0004-0913-7297](https://orcid.org/0009-0004-0913-7297)), `12gg` ([ORCID 0009-0001-2046-7703](https://orcid.org/0009-0001-2046-7703)), `YAN SANG` ([ORCID 0009-0001-8935-8572](https://orcid.org/0009-0001-8935-8572)), `JKLORI` ([ORCID 0009-0003-8860-3972](https://orcid.org/0009-0003-8860-3972)), `zorda` ([ORCID 0009-0003-7762-847X](https://orcid.org/0009-0003-7762-847X)), `Jasm1ne` ([ORCID 0009-0002-4589-3749](https://orcid.org/0009-0002-4589-3749))  
 **Affiliation:** Litang Academic Club (理塘学术俱乐部)  
-**Preprint PDF:** [`paper/main.pdf`](paper/main.pdf)  
+**Preprint PDF:** [`paper/main.pdf`](paper/main.pdf)   · **Statement Audit:** [`DEVIATIONS.md`](DEVIATIONS.md)  
 **Problem Reference:** [MathOverflow Question 182129](https://mathoverflow.net/questions/182129) (posed by Ulrich Bunke on 2014-09-30; formalized in Lean 4 by `@romechenko` as `OMA.S_mo_182129.main` in `lefttosolve2/open-math-agents`)
+
+## Formal Statement (Third-Party Frozen)
+
+From [`lean/OMAStatements/S_mo_182129.lean`](lean/OMAStatements/S_mo_182129.lean) (third-party frozen statement by `@romechenko`; see [`DEVIATIONS.md`](DEVIATIONS.md)):
+
+```lean
+theorem main :
+    ∀ (n k : ℕ), 1 ≤ k →
+      ∀ (V : Set (Coord n)), IsOpen V →
+        ∀ (ω : Coord n → Form n k),
+          (∀ (m : ℕ), m ≤ k →
+            ∀ (U : Set (Coord m)), IsOpen U →
+              ∀ (f : Coord m → Coord n), ContDiffOn ℝ ⊤ f U → Set.MapsTo f U V →
+                ContDiffOn ℝ ⊤
+                  (fun p => (ω (f p)).compContinuousLinearMap (fderivWithin ℝ f U p)) U) →
+          ContDiffOn ℝ ⊤ ω V := by
+  sorry
+```
 
 ## Main Result (`OMA.disproof`)
 
@@ -31,8 +49,6 @@ We formally **disprove** `OMA.S_mo_182129.main` (`OMA.disproof : ¬ (type_of% @O
 #    (error <= 2.21e-16), and the C^infty bump-train blowup (~0.22s)
 python3 scripts/01_verify_artifact.py lean/mo-182129.lean lean/OMAStatements/S_mo_182129.lean reports/verification_report.json
 
-# 2. Run automated Claim-Evidence, Lean-Traceability, and Zenodo 100-point Readiness Audit
-python3 scripts/03_review_harness.py .
 
 # 3. Recompile paper/main.pdf from LaTeX source (requires tectonic)
 python3 scripts/04_build_paper.py paper/main.tex
@@ -46,6 +62,12 @@ lake exe cache get
 lake build OMAStatements.S_mo_182129
 lake env lean mo-182129.lean
 ```
+
+## Scope & Methodology Disclosure
+
+- **Catalog Tier**: `literal_note` (Literal Disproof / Technical Note)
+- **Statement Fidelity**: Exact match to OMA.S_mo_182129.main.
+- **AI Assistance & Trust Boundary**: Open-access Zenodo preprint (not yet peer-reviewed by a traditional journal). Proof exploration, Lean 4 formalization, and manuscript drafting involved AI-assisted workflows under human curation; mathematical correctness rests solely on the Lean 4.33.1 kernel check against the frozen third-party statement (`OMA.S_mo_182129.main`) running publicly in [`.github/workflows/lean-verify.yml`](.github/workflows/lean-verify.yml) and the independent Python replay script. See [`DEVIATIONS.md`](DEVIATIONS.md).
 
 ## Repository Layout
 
